@@ -1,7 +1,7 @@
 # Changelog
 
 All notable changes to the public mcp-forge MCP server
-(`https://mcp.mcp-forge.vulcai.io/sse`) and to the API behaviour that AI agents see
+(`https://mcp.mcp-forge.vulcai.io/mcp`, Streamable HTTP) and to the API behaviour that AI agents see
 through it are documented in this file.
 
 The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
