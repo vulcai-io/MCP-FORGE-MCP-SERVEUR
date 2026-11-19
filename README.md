@@ -28,7 +28,7 @@ Generate a complete MCP server from a GraphQL endpoint. Uses server-side introsp
 
 ### generate_from_website
 
-Generate an MCP server by analyzing a public website's structure and patterns. Works best with server-rendered HTML pages.
+Generate an MCP server from one public web page: its forms, its links to other pages of the same site and the calls in its scripts (up to 30 tools), or the OpenAPI spec the site publishes. The URL of a Swagger UI or Redoc page gives the tools of the spec it shows. It does not follow links to further pages and does not log in; when the site has an OpenAPI spec or a GraphQL schema, use `generate_from_openapi` or `generate_from_graphql` for one tool per operation.
 
 ### generate_async
 

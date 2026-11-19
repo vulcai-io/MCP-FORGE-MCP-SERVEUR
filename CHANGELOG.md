@@ -11,6 +11,20 @@ Changes to the CLI (`vulcai-mcp-forge-cli` on PyPI) are tracked in the
 
 ---
 
+## 2026-11-19
+
+### Changed
+
+- `generate_from_website` reads one page, the URL given: its forms, its links to other
+  pages of the same site and the calls in its scripts (up to 30 tools), or the OpenAPI
+  spec the site publishes. The URL of a Swagger UI or Redoc page gives the tools of the
+  spec it shows, and the same server as `generate_from_openapi` with the spec's URL.
+  It does not follow links to further pages; when the site has an OpenAPI spec or a
+  GraphQL schema, use `generate_from_openapi` or `generate_from_graphql`.
+- Generations per account are limited per UTC day; the count resets at 00:00 UTC. Over
+  the limit, the error says so and when it resets.
+- The server runs MCP Python SDK 1.30.0, the version the tests run with.
+
 ## [0.2.5] - 2026-09-22
 
 ### Changed
