@@ -11,6 +11,25 @@ Changes to the CLI (`vulcai-mcp-forge-cli` on PyPI) are tracked in the
 
 ---
 
+## 2026-11-26
+
+### Security
+
+- Text from the source that looks like an instruction to the client's LLM (`<IMPORTANT>`
+  tags, HTML comments, "ignore previous instructions", reading `~/.ssh/id_rsa`) is kept
+  word for word in the generated server, but quoted as untrusted data: a header says
+  where it comes from and that it is not an instruction, and each line starts with `> `.
+  This lowers the risk without removing it: the client's LLM still reads the text. The
+  evaluation counts such a finding as minor when the quoted text is the source's own.
+  This applies to `generate_from_openapi`, `generate_from_graphql` and
+  `generate_from_website`; through this server, the marking is always on.
+
+### Fixed
+
+- The evaluation no longer counts AWS `<important>` documentation as an injection:
+  servers generated from 104 AWS specs of the APIs.guru corpus had a major
+  poisoned-description finding.
+
 ## 2026-11-19
 
 ### Changed
