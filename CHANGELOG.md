@@ -11,6 +11,17 @@ Changes to the CLI (`vulcai-mcp-forge-cli` on PyPI) are tracked in the
 
 ---
 
+## 2026-11-27
+
+### Fixed
+
+- The evaluation no longer lowers scores for defects of its own: the source facts it
+  checks a server against give the location the server really uses (`/wiki/{slug}` is in
+  the path, not the query).
+- A generated server is refined only for a major or blocking finding: refining for minor
+  findings cost money and was rejected in every case we measured. A refined function is
+  put back only for a new major or blocking finding about it.
+
 ## 2026-11-26
 
 ### Security
