@@ -11,16 +11,43 @@ Changes to the CLI (`vulcai-mcp-forge-cli` on PyPI) are tracked in the
 
 ---
 
+## 2026-11-28
+
+### Security
+
+- Path parameters of the generated servers (`generate_from_openapi`, `generate_from_website`,
+  `create_generation`) are percent-encoded, one URL segment each, and `""`, `.` and `..` are
+  refused without any request. Before, `petId="../store/inventory"` called `/store/inventory`
+  with the server's credentials and the tool's HTTP method. Regenerate such servers. Limit: an
+  API that expects a `/` as is inside a parameter, such as GitHub `contents/{path}`, now
+  receives `%2F`.
+
+### Fixed
+
+- The evaluation no longer counts `readOnlyHint=False` on a codebase tool as a defect: the
+  generator sets it on purpose, as a server cannot see what the code does. Such findings are
+  listed apart in the report, off the score. A tool marked read-only that changes data is
+  always counted.
+
 ## 2026-11-27
 
 ### Fixed
 
+- Codebase servers generated through `create_generation` or `generate_async` (Kotlin, Scala,
+  C#, Dart, TypeScript, Groovy, Swift, Java, Julia) warm up their toolchain at startup, as Go
+  and Rust servers already did: the first call no longer fails on a fresh machine while the
+  runtime loads. Groovy calls have 30 s.
 - The evaluation no longer lowers scores for defects of its own: the source facts it
   checks a server against give the location the server really uses (`/wiki/{slug}` is in
   the path, not the query).
 - A generated server is refined only for a major or blocking finding: refining for minor
   findings cost money and was rejected in every case we measured. A refined function is
   put back only for a new major or blocking finding about it.
+
+### Security
+
+- Generated TypeScript servers run fixed versions of `tsx` (4.23.15) and `esbuild` (0.28.2)
+  instead of the latest published.
 
 ## 2026-11-26
 
