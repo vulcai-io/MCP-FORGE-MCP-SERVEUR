@@ -11,6 +11,28 @@ Changes to the CLI (`vulcai-mcp-forge-cli` on PyPI) are tracked in the
 
 ---
 
+## 2026-11-29
+
+### Security
+
+- A generated server started over HTTP without `MCP_SERVER_TOKEN` (and outside proxy mode)
+  accepts every request on `/mcp`, yet `python server.py` listened on every interface
+  (`0.0.0.0:8000`). It now listens on `127.0.0.1` only in that case, and says so at startup:
+  why, and how to open it to the network (set `MCP_SERVER_TOKEN`). With a token, nothing
+  changes. In a container, set `MCP_SERVER_TOKEN` too, or the server cannot be reached from the
+  host. Applies to every generation tool (`generate_from_openapi`, `generate_from_graphql`,
+  `generate_from_website`, `create_generation`, `generate_async`). Regenerate servers generated
+  before, or set `MCP_SERVER_TOKEN`.
+
+### Fixed
+
+- After the AI enrichment, a tool could get the description, title and function name of another
+  tool of the same server, while still calling its own endpoint: the answers of the model were
+  matched to the tools by position, and a batch sent back in another order mixed them up. Each
+  answer is now matched by an id the model sends back; an answer that cannot be matched is
+  dropped and its tool keeps the description from the source. Regenerate a server when a tool's
+  description does not match what it does.
+
 ## 2026-11-28
 
 ### Security
